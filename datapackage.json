@@ -1,0 +1,426 @@
+{
+  "name": "effective-retirement-age",
+  "title": "Effective Retirement Age by Country, Men and Women",
+  "description": "Men in rich countries now stop work at about 65 on average, three years later than in 2000 but still earlier than in 1970. The average age at which men and women actually leave the workforce in 51 countries, yearly and back to 1970 for most, from the OECD.",
+  "status": "monitored",
+  "keywords": [
+    "retirement age by country",
+    "effective retirement age",
+    "average retirement age",
+    "age people stop working",
+    "labour market exit age",
+    "retirement age men and women",
+    "pensions",
+    "older workers"
+  ],
+  "licenses": [
+    {
+      "name": "OECD Terms and Conditions",
+      "title": "Free to reuse with credit to the OECD; some data may carry further restrictions",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD, Pensions at a Glance database: effective labour market exit age",
+      "path": "https://data-explorer.oecd.org/vis?df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_PAG%40DF_PAG&df%5Bag%5D=OECD.ELS.SPD"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 800,
+    "gate": {
+      "dateField": "year",
+      "resources": {
+        "data/retirement-age-by-country.csv": {
+          "minRows": 2300,
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "maxKeyLoss": 0
+        },
+        "data/retirement-age-averages.csv": {
+          "minRows": 130,
+          "key": [
+            "group_code",
+            "year"
+          ],
+          "maxKeyLoss": 0
+        },
+        "data/retirement-age-latest-selected.csv": {
+          "minRows": 12,
+          "key": [
+            "country"
+          ]
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "retirement-age-by-country",
+      "path": "data/retirement-age-by-country.csv",
+      "title": "Average age of leaving work, by country and year",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Three-letter ISO country code"
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name"
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "exit_age_men",
+            "type": "number",
+            "description": "Average age at which men leave the workforce for good, in years. Empty where the OECD gives no figure."
+          },
+          {
+            "name": "exit_age_women",
+            "type": "number",
+            "description": "Average age at which women leave the workforce for good, in years. Empty where the OECD gives no figure."
+          },
+          {
+            "name": "oecd_member",
+            "type": "boolean",
+            "description": "true for today's 38 members of the OECD, in every year, whenever they joined"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Our warning where a figure moved by five years or more from the year before, or where the source's figure was left out"
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "retirement-age-averages",
+      "path": "data/retirement-age-averages.csv",
+      "title": "OECD and European Union averages by year",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "group_code",
+            "type": "string",
+            "description": "The OECD's code: OECD_REP, EU27 or EU28"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Group of countries"
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "exit_age_men",
+            "type": "number",
+            "description": "Average age at which men leave the workforce for good, in years. Empty where the OECD gives no figure."
+          },
+          {
+            "name": "exit_age_women",
+            "type": "number",
+            "description": "Average age at which women leave the workforce for good, in years. Empty where the OECD gives no figure."
+          }
+        ],
+        "primaryKey": [
+          "group_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "retirement-age-latest-selected",
+      "path": "data/retirement-age-latest-selected.csv",
+      "title": "Latest year: highest, lowest and G7 countries",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "The five highest and five lowest OECD countries for men (more if tied), the G7, and the OECD average"
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "exit_age_men",
+            "type": "number",
+            "description": "Average age at which men leave the workforce for good, in years. Empty where the OECD gives no figure."
+          },
+          {
+            "name": "exit_age_women",
+            "type": "number",
+            "description": "Average age at which women leave the workforce for good, in years. Empty where the OECD gives no figure."
+          }
+        ],
+        "primaryKey": [
+          "country"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "oecd-average",
+      "title": "People in rich countries stop work three to four years later than in 2000, but earlier than in 1970",
+      "description": "Average age at which men and women leave the workforce for good, OECD average. Men stopped at 66.3 in 1970, 61.8 in 2000 and 64.7 in 2024. Women stopped at 64.9, then 59.7, then 63.6. The vertical axis starts at 58, not zero.",
+      "resourceName": "retirement-age-averages",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Average age on leaving work (axis starts at 58)",
+          "tickFormat": "d",
+          "domain": [
+            58,
+            68
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "exit_age_men",
+            "stroke": "#111827",
+            "filter": {
+              "field": "group_code",
+              "eq": "OECD_REP"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "exit_age_women",
+            "stroke": "#8b929d",
+            "filter": {
+              "field": "group_code",
+              "eq": "OECD_REP"
+            }
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "start",
+            "staticData": [
+              {
+                "year": 1970,
+                "value": 66.3,
+                "label": "Men, 1970: 66.3"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -14,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2024,
+                "value": 64.7,
+                "label": "Men, 2024: 64.7"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": 18,
+            "staticData": [
+              {
+                "year": 2000,
+                "value": 59.7,
+                "label": "Women, 2000: 59.7"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": 0,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2024,
+                "value": 60.5,
+                "label": "Women: 63.6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-country",
+      "title": "Men stop work at 69 in Chile and 60 in Luxembourg; in South Korea women work on to nearly 70",
+      "description": "Average age at which men and women left the workforce for good in 2024: the OECD countries where men work longest and shortest, the seven big rich economies (G7) and the OECD average. In most countries men stop later, by six years in Colombia. In South Korea women stop at 69.6, two years after men. The axis starts at 58, not zero.",
+      "resourceName": "retirement-age-latest-selected",
+      "specType": "plot",
+      "spec": {
+        "height": 520,
+        "marginLeft": 120,
+        "x": {
+          "label": "Age, 2024 (men black, women grey)",
+          "tickFormat": "d",
+          "domain": [
+            58,
+            71
+          ]
+        },
+        "y": {
+          "label": "Country",
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "y": "country",
+            "x1": "exit_age_men",
+            "x2": "exit_age_women",
+            "stroke": "#d1d5db",
+            "tip": false
+          },
+          {
+            "type": "dot",
+            "x": "exit_age_women",
+            "y": "country",
+            "fill": "#8b929d",
+            "r": 5
+          },
+          {
+            "type": "dot",
+            "x": "exit_age_men",
+            "y": "country",
+            "fill": "#111827",
+            "r": 5,
+            "sort": {
+              "y": "-x"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "us-and-france",
+      "title": "In 1970 American and French men stopped work at the same age; now the French stop about five years earlier",
+      "description": "Average age at which men leave the workforce for good. In 1970 it was 65.5 in the United States and 65.7 in France. French men were stopping at 58.2 by 2002, and at 61.9 in 2024. American men reached 67.3 in 2024, after a jump of almost two years in one year. The axis starts at 56, not zero.",
+      "resourceName": "retirement-age-by-country",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Men's age on leaving work (from 56)",
+          "tickFormat": "d",
+          "domain": [
+            56,
+            70
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "exit_age_men",
+            "stroke": "#111827",
+            "filter": {
+              "field": "country_code",
+              "eq": "USA"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "exit_age_men",
+            "stroke": "#8b929d",
+            "filter": {
+              "field": "country_code",
+              "eq": "FRA"
+            }
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -12,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2024,
+                "value": 67.3,
+                "label": "United States: 67.3"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": 0,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2024,
+                "value": 58,
+                "label": "France: 61.9"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -14,
+            "textAnchor": "start",
+            "staticData": [
+              {
+                "year": 1970,
+                "value": 65.7,
+                "label": "1970: both about 65.6"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
