@@ -54,7 +54,8 @@
           "minRows": 12,
           "key": [
             "country"
-          ]
+          ],
+          "maxKeyLoss": 1
         }
       }
     }
