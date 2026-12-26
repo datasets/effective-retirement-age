@@ -194,7 +194,7 @@
           "tickFormat": "d"
         },
         "y": {
-          "label": "Average age on leaving work (axis starts at 58)",
+          "label": "Average age on leaving work (axis from 58)",
           "tickFormat": "d",
           "domain": [
             58,
