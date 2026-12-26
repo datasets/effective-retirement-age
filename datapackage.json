@@ -336,7 +336,7 @@
     },
     {
       "name": "us-and-france",
-      "title": "In 1970 American and French men stopped work at the same age; now the French stop about five years earlier",
+      "title": "In 1970 American and French men stopped work at about the same age; now the French stop about five years earlier",
       "description": "Average age at which men leave the workforce for good. In 1970 it was 65.5 in the United States and 65.7 in France. French men were stopping at 58.2 by 2002, and at 61.9 in 2024. American men reached 67.3 in 2024, after a jump of almost two years in one year. The axis starts at 56, not zero.",
       "resourceName": "retirement-age-by-country",
       "specType": "plot",
